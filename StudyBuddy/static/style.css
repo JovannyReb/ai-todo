@@ -1,0 +1,540 @@
+:root {
+    --primary-color: #4f46e5;
+    --secondary-color: #6b7280;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --light-bg: #f8fafc;
+    --dark-text: #1f2937;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.container-fluid {
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Chat Header */
+.chat-header {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.coach-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.header-actions .btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Chat Messages */
+.chat-messages {
+    background: white;
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 300px);
+}
+
+.message {
+    display: flex;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.assistant-message .message-avatar {
+    background: var(--primary-color);
+    color: white;
+}
+
+.user-message {
+    flex-direction: row-reverse;
+}
+
+.user-message .message-avatar {
+    background: var(--secondary-color);
+    color: white;
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+.message-content {
+    max-width: 70%;
+}
+
+.user-message .message-content {
+    text-align: right;
+}
+
+.message-bubble {
+    background: var(--light-bg);
+    padding: 1rem 1.25rem;
+    border-radius: 18px;
+    border-top-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+    line-height: 1.5;
+    color: var(--dark-text);
+}
+
+.user-message .message-bubble {
+    background: var(--primary-color);
+    color: white;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 4px;
+}
+
+.message-time {
+    margin-top: 0.5rem;
+    padding: 0 1.25rem;
+}
+
+/* Chat Input */
+.chat-input {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-input .input-group {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.chat-input input {
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    background: var(--light-bg);
+}
+
+.chat-input input:focus {
+    background: white;
+    box-shadow: none;
+    border: 2px solid var(--primary-color);
+}
+
+.chat-input button {
+    border: none;
+    padding: 1rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.chat-input button:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.chat-input button:disabled {
+    background: var(--secondary-color);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Task Sidebar */
+.task-sidebar {
+    background: white;
+    border-radius: 12px;
+    margin-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary-color), #6366f1);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.task-list {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--secondary-color);
+    padding: 3rem 1rem;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.task-item {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.task-name {
+    font-weight: 600;
+    color: var(--dark-text);
+    flex-grow: 1;
+}
+
+.task-time {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.task-duration {
+    color: var(--secondary-color);
+    font-size: 0.875rem;
+}
+
+/* Task Completion Animation */
+.task-completing {
+    position: relative;
+    animation: pulse 0.6s ease-in-out;
+    background: linear-gradient(135deg, var(--success-color), #059669) !important;
+    color: white !important;
+    border-color: var(--success-color) !important;
+}
+
+.task-completing .task-name,
+.task-completing .task-duration {
+    color: white !important;
+}
+
+.task-completing .task-time {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.completion-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(16, 185, 129, 0.95);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+.completion-checkmark {
+    text-align: center;
+    color: white;
+    animation: bounceIn 0.6s ease-out 0.2s both;
+}
+
+.completion-checkmark i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.completion-checkmark span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(-30px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-5px);
+    }
+    70% {
+        transform: scale(0.9) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Schedule Overview */
+.schedule-overview {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--light-bg);
+    border-radius: 0 0 12px 12px;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.tip-item i {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+    .container-fluid {
+        padding: 10px;
+    }
+    
+    .task-sidebar {
+        margin-left: 0;
+        margin-top: 1rem;
+        max-height: 400px;
+    }
+    
+    .chat-messages {
+        max-height: 400px;
+    }
+    
+    .message-content {
+        max-width: 85%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .chat-header {
+        padding: 1rem;
+    }
+    
+    .chat-messages {
+        padding: 1rem;
+        max-height: 300px;
+    }
+    
+    .chat-input {
+        padding: 1rem;
+    }
+    
+    .message-bubble {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .coach-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Loading States */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--light-bg);
+    border-radius: 18px;
+    border-top-left-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Custom Scrollbar */
+.chat-messages::-webkit-scrollbar,
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track,
+.task-list::-webkit-scrollbar-track {
+    background: var(--light-bg);
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.task-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+.task-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Completed task styling */
+.task-completed {
+    background: linear-gradient(135deg, #e8f5e8, #f1f8e9) !important;
+    border-left: 4px solid #4caf50 !important;
+    opacity: 0.85;
+}
+
+.task-completed .task-name {
+    text-decoration: line-through;
+    color: #6b7280;
+}
+
+.task-completed .task-time {
+    color: #9ca3af;
+}
+
+.task-completion-indicator {
+    color: #4caf50;
+    font-size: 1.2em;
+    margin-right: 10px;
+    animation: fadeInCheckmark 0.5s ease-in;
+}
+
+@keyframes fadeInCheckmark {
+    0% { 
+        opacity: 0;
+        transform: scale(0);
+    }
+    100% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
